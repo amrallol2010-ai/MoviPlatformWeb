@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نشر فيديو | movi.</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f7;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    height: 65px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #7454d6;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.search {
+    width: 45%;
+    padding: 11px 18px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+}
+
+.header-buttons a {
+    text-decoration: none;
+    color: #555;
+    margin-right: 18px;
+}
+
+/* Sidebar */
+
+aside {
+    width: 220px;
+    background: white;
+    min-height: calc(100vh - 65px);
+    padding: 20px 12px;
+    position: fixed;
+    right: 0;
+    top: 65px;
+}
+
+aside a {
+    display: block;
+    padding: 14px;
+    color: #444;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+aside a:hover,
+aside a.active {
+    background: #f0ebff;
+    color: #7454d6;
+}
+
+/* Main */
+
+main {
+    margin-right: 220px;
+    padding: 30px;
+    max-width: 1200px;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #888;
+}
+
+/* Form */
+
+.upload-container {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 850px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+/* Upload Boxes */
+
+.upload-box {
+    border: 2px dashed #d5d0e5;
+    background: #faf9ff;
+    border-radius: 12px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    border-color: #7454d6;
+    background: #f5f1ff;
+}
+
+.upload-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.upload-box h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.upload-box p {
+    font-size: 13px;
+    color: #888;
+}
+
+.upload-box input {
+    display: none;
+}
+
+/* Preview */
+
+.preview {
+    display: none;
+    margin-top: 15px;
+}
+
+.preview video {
+    width: 100%;
+    max-height: 350px;
+    background: #111;
+    border-radius: 10px;
+}
+
+.thumbnail-preview {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Inputs */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input[type="text"],
+textarea,
+input[type="datetime-local"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #7454d6;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Privacy */
+
+.privacy-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.privacy-option {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.privacy-option input {
+    display: none;
+}
+
+.privacy-option.selected {
+    border: 2px solid #7454d6;
+    background: #f6f2ff;
+}
+
+.privacy-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.privacy-option h4 {
+    margin-bottom: 7px;
+}
+
+.privacy-option p {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+}
+
+/* Schedule */
+
+#scheduleBox {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    background: #f8f6ff;
+    border-radius: 10px;
+}
+
+#scheduleBox input {
+    margin-top: 10px;
+}
+
+/* Buttons */
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    border-top: 1px solid #eee;
+    padding-top: 22px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.publish-btn {
+    background: #7454d6;
+    color: white;
+}
+
+.publish-btn:hover {
+    background: #6040c0;
+}
+
+.draft-btn {
+    background: #eee;
+    color: #444;
+}
+
+.mobile-nav {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 0 12px;
+    }
+
+    .search {
+        width: 40%;
+    }
+
+    .header-buttons a {
+        margin-right: 7px;
+        font-size: 12px;
+    }
+
+    aside {
+        display: none;
+    }
+
+    main {
+        margin: 0;
+        padding: 15px;
+        padding-bottom: 85px;
+    }
+
+    .upload-container {
+        padding: 18px 13px;
+    }
+
+    .privacy-options {
+        grid-template-columns: 1fr;
+    }
+
+    .privacy-option {
+        display: flex;
+        align-items: center;
+        text-align: right;
+        gap: 12px;
+    }
+
+    .privacy-icon {
+        margin: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        background: white;
+        border-top: 1px solid #eee;
+        justify-content: space-around;
+        padding: 12px 5px;
+        z-index: 100;
+    }
+
+    .mobile-nav a {
+        color: #555;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <a href="index.html" class="logo">movi.</a>
+
+    <input type="search"
+           class="search"
+           placeholder="ابحث في movi...">
+
+    <div class="header-buttons">
+        <a href="messages.html">💬</a>
+        <a href="profile.html">👤</a>
+    </div>
+
+</header>
+
+
+<!-- Sidebar -->
+
+<aside>
+
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#">🔍 استكشاف</a>
+    <a href="#">📺 الاشتراكات</a>
+    <a href="#">🎬 الفيديوهات القصيرة</a>
+    <a href="messages.html">💬 الرسائل</a>
+    <a href="profile.html">👤 الحساب</a>
+    <a href="upload.html" class="active">⬆️ نشر فيديو</a>
+
+</aside>
+
+
+<!-- Main -->
+
+<main>
+
+    <div class="page-title">
+
+        <h1>نشر فيديو جديد</h1>
+
+        <p>شارك فيديوهاتك مع مجتمع movi.</p>
+
+    </div>
+
+
+    <form class="upload-container" id="uploadForm">
+
+
+        <!-- Video Upload -->
+
+        <div class="form-section">
+
+            <h3 class="section-title">1. اختر الفيديو</h3>
+
+            <label class="upload-box">
+
+                <div class="upload-icon">🎬</div>
+
+                <h3>اضغط لاختيار الفيديو</h3>
+
+                <p>اختر ملف الفيديو من جهازك</p>
+
+                <input type="file"
+                       id="videoFile"
+                       accept="video/*">
+
+            </label>
+
+            <div class="preview" id="videoPreview">
+
+                <video controls id="videoPlayer"></video>
+
+                <p id="videoName"
+                   style="margin-top:10px;color:#777;">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Title -->
+
+        <div class="form-section">
+
+            <h3 class="section-title">2. تفاصيل الفيديو</h3>
+
+            <label for="videoTitle">عنوان الفيديو</label>
+
+            <input type="text"
+                   id="videoTitle"
+                   maxlength="100"
+                   placeholder="اكتب عنوان الفيديو..."
+                   required>
+
+            <br><br>
+
+            <label for="videoDescription">وصف الفيديو</label>
+
+            <textarea id="videoDescription"
+                      placeholder="اكتب وصف الفيديو..."></textarea>
+
+        </div>
+
+
+        <!-- Thumbnail -->
+
+        <div class="form-section">
+
+            <h3 class="section-title">3. الصورة المصغرة</h3>
+
+            <label class="upload-box">
+
+                <div class="upload-icon">🖼️</div>
+
+                <h3>اختر صورة مصغرة</h3>
+
+                <p>يفضل أن تكون الصورة بنسبة 16:9</p>
+
+                <input type="file"
+                       id="thumbnailFile"
+                       accept="image/*">
+
+            </label>
+
+            <div class="preview" id="thumbnailPreview">
+
+                <img class="thumbnail-preview"
+                     id="thumbnailImage">
+
+            </div>
+
+        </div>
+
+
+        <!-- Privacy -->
+
+        <div class="form-section">
+
+            <h3 class="section-title">4. من يمكنه مشاهدة الفيديو؟</h3>
+
+            <div class="privacy-options">
+
+
+                <label class="privacy-option selected">
+
+                    <input type="radio"
+                           name="privacy"
+                           value="public"
+                           checked>
+
+                    <div class="privacy-icon">🌍</div>
+
+                    <div>
+                        <h4>عام</h4>
+                        <p>يمكن لأي شخص مشاهدة الفيديو.</p>
+                    </div>
+
+                </label>
+
+
+                <label class="privacy-option">
+
+                    <input type="radio"
+                           name="privacy"
+                           value="private">
+
+                    <div class="privacy-icon">🔒</div>
+
+                    <div>
+                        <h4>خاص</h4>
+                        <p>أنت فقط تستطيع مشاهدة الفيديو.</p>
+                    </div>
+
+                </label>
+
+
+                <label class="privacy-option">
+
+                    <input type="radio"
+                           name="privacy"
+                           value="scheduled">
+
+                    <div class="privacy-icon">📅</div>
+
+                    <div>
+                        <h4>مجدول</h4>
+                        <p>يتم نشر الفيديو في موعد تحدده.</p>
+                    </div>
+
+                </label>
+
+
+            </div>
+
+
+            <!-- Schedule -->
+
+            <div id="scheduleBox">
+
+                <label for="publishDate">
+                    موعد نشر الفيديو
+                </label>
+
+                <input type="datetime-local"
+                       id="publishDate">
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="form-buttons">
+
+            <button type="submit" class="publish-btn">
+                نشر الفيديو
+            </button>
+
+            <button type="button"
+                    class="draft-btn"
+                    onclick="saveDraft()">
+                حفظ كمسودة
+            </button>
+
+        </div>
+
+
+    </form>
+
+</main>
+
+
+<!-- Mobile Navigation -->
+
+<nav class="mobile-nav">
+
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#">🔍 استكشاف</a>
+    <a href="upload.html">⬆️ نشر</a>
+    <a href="messages.html">💬 الرسائل</a>
+    <a href="profile.html">👤 حسابي</a>
+
+</nav>
+
+
+<script>
+
+// Video Preview
+
+const videoFile = document.getElementById("videoFile");
+
+videoFile.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    document.getElementById("videoPlayer").src = url;
+
+    document.getElementById("videoName").textContent =
+        file.name;
+
+    document.getElementById("videoPreview").style.display =
+        "block";
+
+});
+
+
+// Thumbnail Preview
+
+const thumbnailFile =
+    document.getElementById("thumbnailFile");
+
+thumbnailFile.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    document.getElementById("thumbnailImage").src = url;
+
+    document.getElementById("thumbnailPreview").style.display =
+        "block";
+
+});
+
+
+// Privacy Selection
+
+const privacyOptions =
+    document.querySelectorAll(".privacy-option");
+
+privacyOptions.forEach(option => {
+
+    option.addEventListener("click", function() {
+
+        privacyOptions.forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+        const value =
+            this.querySelector("input").value;
+
+        const scheduleBox =
+            document.getElementById("scheduleBox");
+
+        if (value === "scheduled") {
+
+            scheduleBox.style.display = "block";
+
+        } else {
+
+            scheduleBox.style.display = "none";
+
+        }
+
+    });
+
+});
+
+
+// Publish
+
+document.getElementById("uploadForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const video = videoFile.files[0];
+
+    const title =
+        document.getElementById("videoTitle").value.trim();
+
+    const privacy =
+        document.querySelector(
+            'input[name="privacy"]:checked'
+        ).value;
+
+    const publishDate =
+        document.getElementById("publishDate").value;
+
+    if (!video) {
+
+        alert("من فضلك اختر الفيديو أولاً.");
+
+        return;
+
+    }
+
+    if (!title) {
+
+        alert("من فضلك اكتب عنوان الفيديو.");
+
+        return;
+
+    }
+
+    if (privacy === "scheduled") {
+
+        if (!publishDate) {
+
+            alert("من فضلك حدد موعد النشر.");
+
+            return;
+
+        }
+
+        if (new Date(publishDate) <= new Date()) {
+
+            alert("يجب اختيار موعد في المستقبل.");
+
+            return;
+
+        }
+
+        alert("تم تجهيز الفيديو للجدولة تجريبياً.");
+
+        return;
+
+    }
+
+    if (privacy === "public") {
+
+        alert("تم تجهيز الفيديو للنشر العام تجريبياً.");
+
+    }
+
+    if (privacy === "private") {
+
+        alert("تم تجهيز الفيديو للنشر الخاص تجريبياً.");
+
+    }
+
+});
+
+
+// Save Draft
+
+function saveDraft() {
+
+    const title =
+        document.getElementById("videoTitle").value;
+
+    if (!title.trim()) {
+
+        alert("اكتب عنوان الفيديو أولاً.");
+
+        return;
+
+    }
+
+    alert("تم حفظ المسودة تجريبياً.");
+
+}
+
+</script>
+
+</body>
+      </html>
