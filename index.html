@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fb;
+    color: #202124;
+}
+
+/* الشريط العلوي */
+.header {
+    height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    direction: ltr;
+}
+
+
+.search-btn {
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f4f6;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn:hover {
+    background: #e8e9ed;
+} 
+
+/* البحث */
+.search-box {
+    background: #fff;
+    padding: 15px 30px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+
+.search-box input {
+    width: 300px;
+    padding: 13px 18px;
+    border: 1px solid #ddd;
+    border-radius: 0 25px 25px  0;
+    background-color: #f8f9fb;
+    outline: none;
+    font-size: 15px;
+}
+.search-box .icon {
+    padding: 14px;
+    background-color: #f8f9fd;
+    border-radius: 20px 0 0 20px;
+    border: 1px solid #ddd;
+}
+
+.profile {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: #999;
+}
+/* التخطيط العام */
+.layout {
+    min-height: calc(100vh - 70px);
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    width: 230px;
+    background: #fff;
+    padding: 25px 15px;
+    position: fixed;
+    right: 0;
+    top: 70px;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 50;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #555;
+    padding: 14px 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-link:hover {
+    background: #f5f5f7;
+    color: #ff385c;
+}
+
+.nav-link.active {
+    background: #fff0f3;
+    color: #ff385c;
+    font-weight: bold;
+}
+
+.nav-icon {
+    font-size: 22px;
+    width: 25px;
+    text-align: center;
+}
+
+.sidebar-bottom {
+    padding: 15px 10px;
+    color: #999;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    margin-right: 230px;
+    padding: 30px;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #888;
+    font-size: 15px;
+}
+
+/* التصنيفات */
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 18px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    border: 0;
+    background: #eeeef0;
+    padding: 10px 21px;
+    border-radius: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.category:hover {
+    background: #e2e2e5;
+}
+
+.category.active {
+    background: #202124;
+    color: white;
+}
+
+/* شبكة الفيديوهات */
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 20px;
+}
+
+.video-card {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s;
+}
+
+.video-card:hover .thumbnail {
+    transform: translateY(-3px);
+}
+
+.thumb-1 { background: linear-gradient(135deg, #243b55, #141e30); }
+.thumb-2 { background: linear-gradient(135deg, #6a3093, #a044ff); }
+.thumb-3 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.thumb-4 { background: linear-gradient(135deg, #232526, #414345); }
+.thumb-5 { background: linear-gradient(135deg, #373b44, #4286f4); }
+.thumb-6 { background: linear-gradient(135deg, #42275a, #734b6d); }
+
+.duration {
+    position: absolute;
+    bottom: 9px;
+    left: 9px;
+    background: rgba(0,0,0,.8);
+    color: white;
+    font-size: 12px;
+    padding: 4px 7px;
+    border-radius: 4px;
+}
+
+.play-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    padding-left: 3px;
+    backdrop-filter: blur(5px);
+}
+
+/* معلومات الفيديو */
+.video-info {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding-top: 13px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #ff385c;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.avatar-2 { background: #7542b5; }
+.avatar-3 { background: #159b85; }
+.avatar-4 { background: #333; }
+.avatar-5 { background: #3575c5; }
+.avatar-6 { background: #b04d77; }
+
+.video-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-details h3 {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.video-details p {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.8;
+}
+
+.more-btn {
+    border: 0;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #777;
+}
+
+/* الشاشات المتوسطة */
+@media (min-width: 1500px) {
+    .videos-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    .videos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* الموبايل */
+@media (max-width: 700px) {
+    .header {
+        height: 60px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .sidebar {
+        top: auto;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 65px;
+        padding: 5px 8px;
+        border-top: 1px solid #eee;
+        border-left: 0;
+        z-index: 100;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        height: 100%;
+        gap: 0;
+    }
+
+    .nav-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 4px;
+        font-size: 10px;
+        flex: 1;
+        white-space: nowrap;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-right: 0;
+        padding: 20px 14px 85px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+    }
+
+    .videos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 10px;
+    }
+
+    .thumbnail {
+        border-radius: 8px;
+    }
+
+    .video-info {
+        gap: 7px;
+        padding-top: 9px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .video-details h3 {
+        font-size: 12px;
+    }
+
+    .video-details p {
+        font-size: 10px;
+    }
+
+    .more-btn {
+        font-size: 17px;
+    }
+
+    .play-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">movi</div>
+
+    <button class="search-btn" id="searchBtn" aria-label="بحث">
+        <div class="search-box" id="searchBox">
+            <input type="search" id="searchInput" placeholder="ابحث عن فيديو...">
+            <span class="icon">🔍</span>
+        </div>
+    </button>
+    <div class="profile"></div>
+</header>
+٥
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <nav class="nav-links">
+            <a href="#" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                <span>الرئيسية</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">⌕</span>
+                <span>استكشاف</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>الاشتراكات</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">▶</span>
+                <span>الفيديوهات القصيرة</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">✉</span>
+                <span>الرسائل</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>حسابي</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>© 2026 MOVi</p>
+            <p>جميع الحقوق محفوظة</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="categories">
+            <button class="category active" data-category="all">الكل</button>
+            <button class="category" data-category="entertainment">ترفيه</button>
+            <button class="category" data-category="gaming">ألعاب</button>
+            <button class="category" data-category="education">تعليم</button>
+            <button class="category" data-category="sports">رياضة</button>
+            <button class="category" data-category="technology">تقنية</button>
+        </div>
+
+        <section class="videos-grid" id="videosGrid">
+
+            <article class="video-card" data-category="entertainment">
+                <div class="thumbnail thumb-1">
+                    <span class="duration">12:45</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar">M</div>
+                    <div class="video-details">
+                        <h3>رحلة إلى عالم المغامرات والأسرار</h3>
+                        <p>Mohamed • 15 ألف مشاهدة</p>
+                        <p>منذ يومين</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+            <article class="video-card" data-category="gaming">
+                <div class="thumbnail thumb-2">
+                    <span class="duration">08:32</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar avatar-2">A</div>
+                    <div class="video-details">
+                        <h3>أفضل لحظات الألعاب هذا الأسبوع</h3>
+                        <p>Ahmed Gaming • 8 آلاف مشاهدة</p>
+                        <p>منذ 5 ساعات</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+            <article class="video-card" data-category="education">
+                <div class="thumbnail thumb-3">
+                    <span class="duration">18:20</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar avatar-3">S</div>
+                    <div class="video-details">
+                        <h3>كيف تتعلم البرمجة من الصفر؟</h3>
+                        <p>Smart Academy • 32 ألف مشاهدة</p>
+                        <p>منذ 3 أيام</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+            <article class="video-card" data-category="sports">
+                <div class="thumbnail thumb-4">
+                    <span class="duration">10:15</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar avatar-4">F</div>
+                    <div class="video-details">
+                        <h3>أجمل اللحظات الرياضية</h3>
+                        <p>Football World • 120 ألف مشاهدة</p>
+                        <p>منذ أسبوع</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+            <article class="video-card" data-category="technology">
+                <div class="thumbnail thumb-5">
+                    <span class="duration">14:09</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar avatar-5">T</div>
+                    <div class="video-details">
+                        <h3>مستقبل الذكاء الاصطناعي</h3>
+                        <p>Tech Zone • 20 ألف مشاهدة</p>
+                        <p>منذ يوم</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+            <article class="video-card" data-category="entertainment">
+                <div class="thumbnail thumb-6">
+                    <span class="duration">06:40</span>
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="video-info">
+                    <div class="avatar avatar-6">Y</div>
+                    <div class="video-details">
+                        <h3>قصص غريبة لم تسمع عنها من قبل</h3>
+                        <p>Youssef • 5 آلاف مشاهدة</p>
+                        <p>منذ 4 أيام</p>
+                    </div>
+                    <button class="more-btn" aria-label="المزيد">⋮</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+</div>
+
+<script>
+
+// البحث في عناوين الفيديوهات وأسماء القنوات
+function filterVideos() {
+    const query = searchInput.value.trim().toLowerCase();
+    const activeCategory = document.querySelector(".category.active");
+    const selectedCategory = activeCategory ? activeCategory.dataset.category : "all";
+
+    document.querySelectorAll(".video-card").forEach(card => {
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const details = card.querySelector(".video-details").textContent.toLowerCase();
+        const matchesSearch = title.includes(query) || details.includes(query);
+        const matchesCategory = selectedCategory === "all" ||
+                               card.dataset.category === selectedCategory;
+
+        card.style.display = matchesSearch && matchesCategory ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("input", filterVideos);
+
+// تصفية الفيديوهات حسب التصنيف
+document.querySelectorAll(".category").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".category").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        filterVideos();
+    });
+});
+
+// تغيير شكل الرابط النشط في القائمة الجانبية
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+
+        document.querySelectorAll(".nav-link").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVi | الملف الشخصي</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236c5ce7'/%3E%3Cpath d='M38 25 L73 50 L38 75Z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Tahoma, sans-serif; background: #f7f7f9; color: #202127; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { height: 70px; background: #fff; border-bottom: 1px solid #ececf0; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; position: sticky; top: 0; z-index: 20; }
+    .brand { color: #6c5ce7; font-size: 29px; font-weight: 800; letter-spacing: -1.5px; text-decoration: none; }
+    .header-search { position: absolute; left: 50%; transform: translateX(-50%); width: min(450px, 48vw); height: 43px; display: flex; align-items: center; background: #f1f1f5; border-radius: 25px; overflow: hidden; }
+    .header-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 18px; }
+    .header-search button { width: 48px; height: 100%; border: 0; background: transparent; display: grid; place-items: center; }
+    .header-search svg { width: 21px; height: 21px; fill: none; stroke: #333; stroke-width: 2; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f4f4f7; font-size: 19px; }
+    .layout { display: flex; }
+    .sidebar { width: 220px; flex-shrink: 0; background: #fff; min-height: calc(100vh - 70px); padding: 22px 14px; border-left: 1px solid #ececf0; position: sticky; top: 70px; height: calc(100vh - 70px); }
+    .side-link { display: flex; align-items: center; gap: 13px; padding: 13px 14px; margin-bottom: 5px; color: #555762; text-decoration: none; border-radius: 10px; font-size: 15px; }
+    .side-link:hover, .side-link.active { background: #f0edff; color: #6c5ce7; }
+    .side-icon { width: 22px; text-align: center; font-size: 19px; }
+    main { flex: 1; min-width: 0; padding: 28px; max-width: 1500px; margin: 0 auto; }
+    .profile-card { background: #fff; border: 1px solid #ededf1; border-radius: 16px; padding: 28px; }
+    .profile-top { display: flex; align-items: flex-start; gap: 24px; }
+    .profile-avatar { width: 125px; height: 125px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(135deg, #ded9ff, #a99bf8); display: grid; place-items: center; color: #5546c7; font-size: 48px; font-weight: bold; }
+    .profile-info { flex: 1; min-width: 0; }
+    .name-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .display-name { font-size: 27px; }
+    .username { color: #858590; margin-top: 7px; font-size: 14px; }
+    .bio { margin-top: 17px; line-height: 1.8; color: #555762; max-width: 700px; font-size: 14px; }
+    .stats { display: flex; gap: 25px; margin-top: 18px; flex-wrap: wrap; }
+    .stat { color: #777783; font-size: 14px; }
+    .stat strong { color: #22232a; font-size: 17px; margin-left: 4px; }
+    .profile-actions { display: flex; gap: 9px; margin-top: 20px; flex-wrap: wrap; }
+    .primary-btn, .secondary-btn { border: 0; border-radius: 9px; padding: 11px 22px; font-weight: 600; }
+    .primary-btn { background: #6c5ce7; color: white; }
+    .secondary-btn { background: #f0eff5; color: #33343b; }
+    .profile-tabs { display: flex; gap: 30px; border-bottom: 1px solid #e8e8ed; margin-top: 30px; overflow-x: auto; }
+    .tab { border: 0; background: transparent; padding: 15px 5px; color: #777783; white-space: nowrap; border-bottom: 3px solid transparent; }
+    .tab.active { color: #6c5ce7; border-bottom-color: #6c5ce7; font-weight: bold; }
+    .videos-heading { font-size: 20px; margin: 25px 0 18px; }
+    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 17px; }
+    .video-card { min-width: 0; cursor: pointer; }
+    .thumbnail { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(135deg, #25214d, #8878e8); display: grid; place-items: center; color: #fff; font-size: 35px; position: relative; overflow: hidden; }
+    .video-card:nth-child(2) .thumbnail { background: linear-gradient(135deg, #14545a, #6bc3b3); }
+    .video-card:nth-child(3) .thumbnail { background: linear-gradient(135deg, #593629, #d28b5e); }
+    .video-card:nth-child(4) .thumbnail { background: linear-gradient(135deg, #253c61, #75a3df); }
+    .video-card:nth-child(5) .thumbnail { background: linear-gradient(135deg, #573d66, #c28ad7); }
+    .video-card:nth-child(6) .thumbnail { background: linear-gradient(135deg, #48522b, #a6b86b); }
+    .duration { position: absolute; bottom: 8px; left: 8px; background: #111c; color: white; padding: 4px 7px; border-radius: 5px; font-size: 11px; }
+    .video-card h3 { font-size: 15px; line-height: 1.5; margin-top: 10px; }
+    .video-details { color: #858590; font-size: 12px; margin-top: 6px; }
+    .empty-state { display: none; text-align: center; color: #888; padding: 55px 15px; }
+    .mobile-nav { display: none; }
+    @media (max-width: 1000px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .topbar { height: 62px; padding: 0 14px; }
+      .brand { font-size: 25px; }
+      .header-search { position: static; transform: none; width: min(55vw, 330px); height: 39px; margin-right: auto; margin-left: 10px; }
+      .header-search input { padding: 0 10px; font-size: 13px; }
+      .header-actions, .sidebar { display: none; }
+      main { padding: 14px 12px 85px; }
+      .profile-card { padding: 20px 15px; border-radius: 12px; }
+      .profile-top { align-items: center; flex-direction: column; text-align: center; gap: 14px; }
+      .profile-avatar { width: 105px; height: 105px; font-size: 40px; }
+      .profile-info { width: 100%; }
+      .name-row { justify-content: center; }
+      .display-name { font-size: 23px; }
+      .bio { margin-top: 13px; }
+      .stats { justify-content: center; gap: 17px; }
+      .profile-actions { justify-content: center; }
+      .profile-tabs { justify-content: space-between; gap: 15px; margin-top: 22px; }
+      .video-grid { gap: 17px 10px; }
+      .video-card h3 { font-size: 13px; }
+      .video-details { font-size: 11px; }
+      .thumbnail { border-radius: 8px; }
+      .mobile-nav { display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 30; height: 62px; background: #fff; border-top: 1px solid #e8e8ed; justify-content: space-around; align-items: center; }
+      .mobile-nav a { color: #686873; text-decoration: none; font-size: 11px; text-align: center; }
+      .mobile-nav span { display: block; font-size: 19px; margin-bottom: 3px; }
+    }
+    @media (max-width: 390px) { .header-search { width: 48vw; } .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">movi.</a>
+    <div class="header-search">
+      <input id="searchInput" type="search" placeholder="ابحث عن فيديوهات أو مستخدمين...">
+      <button id="searchBtn" aria-label="بحث">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="رفع فيديو">＋</button>
+      <button class="icon-btn" aria-label="الرسائل">✉</button>
+      <button class="icon-btn" aria-label="الحساب">👤</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-link" href="index.html"><span class="side-icon">⌂</span>الرئيسية</a>
+      <a class="side-link" href="#"><span class="side-icon">⌕</span>استكشاف</a>
+      <a class="side-link" href="#"><span class="side-icon">▣</span>الاشتراكات</a>
+      <a class="side-link" href="#"><span class="side-icon">▶</span>الفيديوهات القصيرة</a>
+      <a class="side-link" href="#"><span class="side-icon">✉</span>الرسائل</a>
+      <a class="side-link active" href="#"><span class="side-icon">◉</span>حسابي</a>
+    </aside>
+
+    <main>
+      <section class="profile-card">
+        <div class="profile-top">
+          <div class="profile-avatar" id="profileAvatar">M</div>
+          <div class="profile-info">
+            <div class="name-row"><h1 class="display-name" id="displayName">اسم المستخدم</h1></div>
+            <div class="username" id="username">@username</div>
+            <p class="bio" id="bioText">أهلًا بيكم في حسابي على MOVi! هنا هتلاقوا كل الفيديوهات والمحتوى اللي بقدمه. تابعوني عشان يوصلكم كل جديد ❤️</p>
+            <div class="stats">
+              <div class="stat"><strong id="videoCount">6</strong> فيديو</div>
+              <div class="stat"><strong id="followersCount">12.5K</strong> متابع</div>
+              <div class="stat"><strong id="followingCount">180</strong> يتابع</div>
+            </div>
+            <div class="profile-actions">
+              <button class="primary-btn" id="followBtn">متابعة</button>
+              <button class="secondary-btn" id="messageBtn">إرسال رسالة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="profile-tabs">
+        <button class="tab active" data-tab="videos">الفيديوهات</button>
+        <button class="tab" data-tab="shorts">الفيديوهات القصيرة</button>
+        <button class="tab" data-tab="liked">الإعجابات</button>
+      </nav>
+
+      <h2 class="videos-heading" id="sectionHeading">فيديوهات المستخدم</h2>
+      <section class="video-grid" id="videoGrid">
+        <article class="video-card" data-category="videos"><div class="thumbnail">▶<span class="duration">08:24</span></div><h3>رحلة إلى عالم الأسرار والغموض</h3><p class="video-details">8.2 ألف مشاهدة · منذ يومين</p></article>
+        <article class="video-card" data-category="videos"><div class="thumbnail">▶<span class="duration">12:10</span></div><h3>أشياء غريبة تحدث حول العالم</h3><p class="video-details">5.6 ألف مشاهدة · منذ أسبوع</p></article>
+        <article class="video-card" data-category="videos"><div class="thumbnail">▶<span class="duration">06:35</span></div><h3>قصة لم تسمع عنها من قبل</h3><p class="video-details">3.1 ألف مشاهدة · منذ أسبوعين</p></article>
+        <article class="video-card" data-category="shorts"><div class="thumbnail">▶<span class="duration">00:42</span></div><h3>هل تعرف هذه المعلومة؟</h3><p class="video-details">21 ألف مشاهدة · منذ 3 أيام</p></article>
+        <article class="video-card" data-category="shorts"><div class="thumbnail">▶<span class="duration">00:58</span></div><h3>لغز سريع اختبر ذكاءك</h3><p class="video-details">9.4 ألف مشاهدة · منذ 5 أيام</p></article>
+        <article class="video-card" data-category="liked"><div class="thumbnail">▶<span class="duration">10:02</span></div><h3>أفضل فيديو شاهدته هذا الأسبوع</h3><p class="video-details">فيديو أعجب به المستخدم</p></article>
+      </section>
+      <div class="empty-state" id="emptyState">لا توجد فيديوهات في هذا القسم حاليًا.</div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><span>⌂</span>الرئيسية</a>
+    <a href="#"><span>⌕</span>استكشاف</a>
+    <a href="#"><span>▶</span>مقاطع</a>
+    <a href="#"><span>✉</span>الرسائل</a>
+    <a href="#"><span>◉</span>حسابي</a>
+  </nav>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.video-card');
+    const heading = document.getElementById('sectionHeading');
+    const emptyState = document.getElementById('emptyState');
+    const headings = { videos: 'فيديوهات المستخدم', shorts: 'الفيديوهات القصيرة', liked: 'الفيديوهات التي أعجب بها المستخدم' };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+        const selected = tab.dataset.tab;
+        let visible = 0;
+        cards.forEach(card => {
+          const show = card.dataset.category === selected;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        heading.textContent = headings[selected];
+        emptyState.style.display = visible ? 'none' : 'block';
+      });
+    });
+
+    let following = false;
+    document.getElementById('followBtn').addEventListener('click', event => {
+      following = !following;
+      event.currentTarget.textContent = following ? 'متابَع' : 'متابعة';
+      event.currentTarget.style.background = following ? '#e9e6ff' : '#6c5ce7';
+      event.currentTarget.style.color = following ? '#6c5ce7' : '#fff';
+      document.getElementById('followersCount').textContent = following ? '12.5K + 1' : '12.5K';
+    });
+
+    document.getElementById('messageBtn').addEventListener('click', () => {
+      alert('صفحة الرسائل سيتم ربطها عند إنشاء نظام المحادثات.');
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) alert('سيتم تفعيل البحث وربطه بالنتائج لاحقًا.');
+    });
+    document.getElementById('searchInput').addEventListener('keydown', event => {
+      if (event.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+  </script>
+</body>
+</html>
