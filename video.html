@@ -1,279 +1,522 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOVi | مشاهدة الفيديو</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236c5ce7'/%3E%3Cpath d='M38 25 L73 50 L38 75Z' fill='white'/%3E%3C/svg%3E">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Tahoma, sans-serif; background: #f7f7f9; color: #202127; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .topbar {
-      height: 70px; background: #fff; border-bottom: 1px solid #ececf0;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 26px; position: sticky; top: 0; z-index: 20;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشاهدة الفيديو | movi.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f7;
+    color: #222;
+}
+
+/* Header */
+header {
+    height: 65px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #7454d6;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.search {
+    width: 45%;
+    padding: 11px 18px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+}
+
+.header-buttons a {
+    text-decoration: none;
+    color: #555;
+    margin-right: 18px;
+}
+
+/* Layout */
+aside {
+    width: 220px;
+    background: white;
+    min-height: calc(100vh - 65px);
+    padding: 20px 12px;
+    position: fixed;
+    right: 0;
+    top: 65px;
+}
+
+aside a {
+    display: block;
+    padding: 14px;
+    color: #444;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+aside a:hover {
+    background: #f0ebff;
+    color: #7454d6;
+}
+
+main {
+    margin-right: 220px;
+    padding: 25px;
+}
+
+/* Video Layout */
+.video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+}
+
+.video-section {
+    min-width: 0;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.video-player video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-title {
+    font-size: 21px;
+    margin: 18px 0;
+}
+
+.video-stats {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* Creator */
+.creator {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.creator-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #e5ddff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7454d6;
+}
+
+.creator-name {
+    font-weight: bold;
+}
+
+.creator-username {
+    color: #888;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.follow-btn {
+    background: #7454d6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.actions button {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 11px 18px;
+    cursor: pointer;
+    color: #444;
+}
+
+/* Description */
+.description {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* Comments */
+.comments {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.comments h3 {
+    margin-bottom: 15px;
+}
+
+.comment-input {
+    display: flex;
+    gap: 10px;
+}
+
+.comment-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.comment-input button {
+    background: #7454d6;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.comment {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Suggested videos */
+.suggestions h3 {
+    margin-bottom: 15px;
+}
+
+.suggested-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.suggested-thumbnail {
+    height: 140px;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+}
+
+.suggested-info {
+    padding: 12px;
+}
+
+.suggested-info p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .video-layout {
+        grid-template-columns: 1fr;
     }
-    .brand { color: #6c5ce7; font-size: 29px; font-weight: 800; letter-spacing: -1.5px; text-decoration: none; }
-    .header-search {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      width: min( min( min(450px, 48vw), 450px), 48vw); height: 43px;
-      display: flex; align-items: center; background: #f1f1f5;
-      border-radius: 25px; overflow: hidden;
+
+    .suggestions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
-    .header-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0 18px; }
-    .header-search button { width: 48px; height: 100%; border: 0; background: transparent; display: grid; place-items: center; }
-    .header-search svg { width: 21px; height: 21px; fill: none; stroke: #333; stroke-width: 2; }
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .icon-btn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f4f4f7; font-size: 19px; }
-    .layout { display: flex; }
-    .sidebar {
-      width: 220px; flex-shrink: 0; background: #fff; min-height: calc(100vh - 70px);
-      padding: 22px 14px; border-left: 1px solid #ececf0;
-      position: sticky; top: 70px; height: calc(100vh - 70px);
+
+    .suggestions h3 {
+        grid-column: 1 / -1;
     }
-    .side-link {
-      display: flex; align-items: center; gap: 13px; padding: 13px 14px;
-      margin-bottom: 5px; color: #555762; text-decoration: none; border-radius: 10px; font-size: 15px;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 0 12px;
     }
-    .side-link:hover, .side-link.active { background: #f0edff; color: #6c5ce7; }
-    .side-icon { width: 22px; text-align: center; font-size: 19px; }
-    main { flex: 1; min-width: 0; padding: 26px; }
-    .watch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 24px; max-width: 1450px; margin: auto; }
-    .video-frame {
-      width: 100%; aspect-ratio: 16 / 9; background: #17171b; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      color: #fff; position: relative;
+
+    .search {
+        width: 40%;
     }
-    .video-frame video { width: 100%; height: 100%; object-fit: contain; background: #111; }
-    .video-placeholder { text-align: center; color: #c9c9d0; padding: 20px; }
-    .play-symbol { font-size: 54px; color: #fff; opacity: .9; margin-bottom: 10px; }
-    .video-title { font-size: 23px; line-height: 1.5; margin: 18px 0 14px; }
-    .video-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .creator { display: flex; align-items: center; gap: 11px; }
-    .avatar { width: 43px; height: 43px; border-radius: 50%; background: #ded9ff; color: #5b4bd6; display: grid; place-items: center; font-weight: bold; font-size: 18px; }
-    .creator-name { font-weight: 700; font-size: 15px; }
-    .sub-count { color: #858590; font-size: 12px; margin-top: 4px; }
-    .follow-btn { border: 0; background: #6c5ce7; color: #fff; border-radius: 22px; padding: 10px 20px; margin-right: 8px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .action-btn { border: 0; background: #ededf2; color: #33343b; border-radius: 22px; padding: 10px 15px; }
-    .action-btn:hover { background: #e3e0fb; }
-    .description { background: #ededf2; border-radius: 12px; padding: 16px; margin-top: 18px; line-height: 1.8; font-size: 14px; }
-    .description strong { display: block; margin-bottom: 5px; }
-    .comments { margin-top: 26px; }
-    .comments h2 { font-size: 19px; margin-bottom: 16px; }
-    .comment-form { display: flex; gap: 10px; margin-bottom: 20px; }
-    .comment-form input { flex: 1; min-width: 0; border: 0; border-bottom: 1px solid #ccc; background: transparent; padding: 12px 4px; outline: 0; }
-    .comment-form button { border: 0; background: #6c5ce7; color: #fff; padding: 0 18px; border-radius: 22px; }
-    .comment { display: flex; gap: 10px; margin: 17px 0; align-items: flex-start; }
-    .comment .avatar { width: 36px; height: 36px; font-size: 14px; flex-shrink: 0; }
-    .comment-name { font-weight: bold; font-size: 14px; margin-bottom: 6px; }
-    .comment-text { color: #555; font-size: 14px; line-height: 1.6; }
-    .suggestions h2 { font-size: 18px; margin: 4px 0 16px; }
-    .suggestion { display: flex; gap: 10px; margin-bottom: 15px; cursor: pointer; }
-    .thumb { width: 138px; aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 9px; background: linear-gradient(135deg, #27234f, #8d7cf0); display: grid; place-items: center; color: white; font-size: 25px; }
-    .suggestion:nth-of-type(2) .thumb { background: linear-gradient(135deg, #174c54, #5cb5a8); }
-    .suggestion:nth-of-type(3) .thumb { background: linear-gradient(135deg, #573126, #d68c5e); }
-    .suggestion:nth-of-type(4) .thumb { background: linear-gradient(135deg, #273d62, #75a3df); }
-    .suggestion-info { min-width: 0; }
-    .suggestion-title { font-size: 13px; font-weight: 700; line-height: 1.5; margin-bottom: 7px; }
-    .suggestion-channel, .suggestion-views { font-size: 11px; color: #858590; line-height: 1.7; }
-    .mobile-nav { display: none; }
-    @media (max-width: 1050px) {
-      .watch-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; }
-      .thumb { width: 112px; }
-      main { padding: 20px; }
+
+    .header-buttons a {
+        margin-right: 6px;
+        font-size: 12px;
     }
-    @media (max-width: 760px) {
-      .topbar { height: 62px; padding: 0 14px; }
-      .brand { font-size: 25px; }
-      .header-search { position: static; transform: none; width: min(55vw, 330px); height: 39px; margin-right: auto; margin-left: 10px; }
-      .header-search input { padding: 0 10px; font-size: 13px; }
-      .header-actions { display: none; }
-      .sidebar { display: none; }
-      main { padding: 14px 12px 82px; }
-      .watch-layout { display: flex; flex-direction: column; gap: 25px; }
-      .video-frame { border-radius: 0; margin: -14px -12px 0; width: calc(100% + 24px); }
-      .video-title { font-size: 19px; margin-top: 15px; }
-      .video-meta-row { align-items: flex-start; }
-      .actions { width: 100%; }
-      .action-btn { padding: 9px 12px; font-size: 13px; }
-      .suggestions { order: 2; }
-      .suggestion { max-width: 520px; }
-      .thumb { width: 145px; }
-      .mobile-nav {
-        display: flex; position: fixed; bottom: 0; right: 0; left: 0; z-index: 30;
-        height: 62px; background: #fff; border-top: 1px solid #e8e8ed;
-        justify-content: space-around; align-items: center;
-      }
-      .mobile-nav a { color: #686873; text-decoration: none; font-size: 11px; text-align: center; }
-      .mobile-nav span { display: block; font-size: 19px; margin-bottom: 3px; }
+
+    aside {
+        display: none;
     }
-    @media (max-width: 390px) {
-      .header-search { width: 48vw; }
-      .thumb { width: 120px; }
-      .suggestion-title { font-size: 12px; }
+
+    main {
+        margin: 0;
+        padding: 12px;
+        padding-bottom: 80px;
     }
-  </style>
+
+    .video-player {
+        border-radius: 8px;
+    }
+
+    .video-title {
+        font-size: 18px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .suggested-thumbnail {
+        height: 110px;
+    }
+
+    .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        background: white;
+        border-top: 1px solid #eee;
+        justify-content: space-around;
+        padding: 12px 5px;
+        z-index: 100;
+    }
+
+    .mobile-nav a {
+        color: #555;
+        text-decoration: none;
+        font-size: 12px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">movi.</a>
-    <div class="header-search">
-      <input id="searchInput" type="search" placeholder="ابحث عن فيديوهات أو مستخدمين...">
-      <button id="searchBtn" aria-label="بحث">
-        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-      </button>
+
+<header>
+    <a href="index.html" class="logo">movi.</a>
+
+    <input type="search" class="search" placeholder="ابحث في movi...">
+
+    <div class="header-buttons">
+        <a href="messages.html">💬</a>
+        <a href="profile.html">👤</a>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" aria-label="رفع فيديو">＋</button>
-      <button class="icon-btn" aria-label="الرسائل">✉</button>
-      <button class="icon-btn" aria-label="الحساب">👤</button>
-    </div>
-  </header>
+</header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <a class="side-link" href="index.html"><span class="side-icon">⌂</span>الرئيسية</a>
-      <a class="side-link" href="#"><span class="side-icon">⌕</span>استكشاف</a>
-      <a class="side-link" href="#"><span class="side-icon">▣</span>الاشتراكات</a>
-      <a class="side-link" href="#"><span class="side-icon">▶</span>الفيديوهات القصيرة</a>
-      <a class="side-link" href="#"><span class="side-icon">✉</span>الرسائل</a>
-      <a class="side-link" href="#"><span class="side-icon">◉</span>حسابي</a>
-    </aside>
+<aside>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#">🔍 استكشاف</a>
+    <a href="#">📺 الاشتراكات</a>
+    <a href="#">🎬 الفيديوهات القصيرة</a>
+    <a href="messages.html">💬 الرسائل</a>
+    <a href="profile.html">👤 الحساب</a>
+</aside>
 
-    <main>
-      <div class="watch-layout">
-        <section class="main-column">
-          <div class="video-frame" id="videoFrame">
-            <div class="video-placeholder">
-              <div class="play-symbol">▶</div>
-              <p>مساحة عرض الفيديو</p>
-              <small>اربط ملف الفيديو هنا لاحقًا</small>
+<main>
+
+<div class="video-layout">
+
+    <section class="video-section">
+
+        <div class="video-player">
+            <video controls>
+                <source src="" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+
+        <h2 class="video-title">عنوان الفيديو</h2>
+
+        <p class="video-stats">
+            0 مشاهدة • منذ يوم واحد
+        </p>
+
+        <div class="creator">
+
+            <div class="creator-info"
+                 onclick="location.href='profile.html'">
+
+                <div class="avatar">👤</div>
+
+                <div>
+                    <div class="creator-name">اسم صاحب الفيديو</div>
+                    <div class="creator-username">@username</div>
+                </div>
+
             </div>
-          </div>
 
-          <h1 class="video-title">عنوان الفيديو يظهر هنا — اكتب عنوان الفيديو</h1>
+            <button class="follow-btn">متابعة</button>
 
-          <div class="video-meta-row">
-            <div class="creator">
-              <div class="avatar">M</div>
-              <div>
-                <div class="creator-name">اسم صاحب القناة</div>
-                <div class="sub-count">12.5 ألف متابع</div>
-              </div>
-              <button class="follow-btn" id="followBtn">متابعة</button>
+        </div>
+
+        <div class="actions">
+            <button onclick="likeVideo(this)">👍 إعجاب <span>0</span></button>
+            <button onclick="alert('سيتم تفعيل المشاركة لاحقاً')">↗ مشاركة</button>
+            <button onclick="alert('سيتم تفعيل الحفظ لاحقاً')">🔖 حفظ</button>
+        </div>
+
+        <div class="description">
+            <strong>وصف الفيديو</strong>
+            <p>هنا يظهر وصف الفيديو الذي يكتبه صاحب المحتوى عند رفع الفيديو.</p>
+        </div>
+
+        <div class="comments">
+
+            <h3>التعليقات</h3>
+
+            <div class="comment-input">
+                <input type="text" id="commentInput"
+                       placeholder="اكتب تعليقك...">
+
+                <button onclick="addComment()">إرسال</button>
             </div>
-            <div class="actions">
-              <button class="action-btn" id="likeBtn">♡ <span>إعجاب</span></button>
-              <button class="action-btn" id="shareBtn">↗ مشاركة</button>
-              <button class="action-btn" id="saveBtn">▱ حفظ</button>
+
+            <div id="commentsList"></div>
+
+        </div>
+
+    </section>
+
+    <section class="suggestions">
+
+        <h3>فيديوهات مقترحة</h3>
+
+        <div class="suggested-card"
+             onclick="location.href='video.html'">
+
+            <div class="suggested-thumbnail">▶</div>
+
+            <div class="suggested-info">
+                <h4>فيديو مقترح الأول</h4>
+                <p>اسم القناة • 0 مشاهدة</p>
             </div>
-          </div>
 
-          <div class="description">
-            <strong>15 ألف مشاهدة · منذ يومين</strong>
-            هنا يظهر وصف الفيديو. يمكنك كتابة تفاصيل الفيديو والروابط وأي معلومات إضافية يريد صاحب الفيديو مشاركتها مع المشاهدين.
-          </div>
+        </div>
 
-          <section class="comments">
-            <h2>التعليقات <span id="commentCount">(2)</span></h2>
-            <form class="comment-form" id="commentForm">
-              <input id="commentInput" type="text" placeholder="اكتب تعليقًا..." maxlength="300" required>
-              <button type="submit">إرسال</button>
-            </form>
-            <div id="commentList">
-              <div class="comment"><div class="avatar">A</div><div><div class="comment-name">أحمد</div><p class="comment-text">فيديو جميل جدًا، استمر! ❤️</p></div></div>
-              <div class="comment"><div class="avatar">S</div><div><div class="comment-name">سارة</div><p class="comment-text">محتوى رائع، مستنيين الفيديو الجاي.</p></div></div>
+        <div class="suggested-card"
+             onclick="location.href='video.html'">
+
+            <div class="suggested-thumbnail">▶</div>
+
+            <div class="suggested-info">
+                <h4>فيديو مقترح الثاني</h4>
+                <p>اسم القناة • 0 مشاهدة</p>
             </div>
-          </section>
-        </section>
 
-        <aside class="suggestions">
-          <h2>فيديوهات مقترحة</h2>
-          <div class="suggestion"><div class="thumb">▶</div><div class="suggestion-info"><div class="suggestion-title">أسرار ومعلومات قد لا تعرفها من قبل</div><div class="suggestion-channel">قناة المعرفة</div><div class="suggestion-views">8.2 ألف مشاهدة</div></div></div>
-          <div class="suggestion"><div class="thumb">▶</div><div class="suggestion-info"><div class="suggestion-title">رحلة لاكتشاف أماكن مذهلة حول العالم</div><div class="suggestion-channel">حول العالم</div><div class="suggestion-views">3.1 ألف مشاهدة</div></div></div>
-          <div class="suggestion"><div class="thumb">▶</div><div class="suggestion-info"><div class="suggestion-title">قصة غامضة ستجعلك تفكر مرتين</div><div class="suggestion-channel">قصص غموض</div><div class="suggestion-views">21 ألف مشاهدة</div></div></div>
-          <div class="suggestion"><div class="thumb">▶</div><div class="suggestion-info"><div class="suggestion-title">أفضل نصائح لصناعة محتوى مميز</div><div class="suggestion-channel">صانع محتوى</div><div class="suggestion-views">950 مشاهدة</div></div></div>
-        </aside>
-      </div>
-    </main>
-  </div>
+        </div>
 
-  <nav class="mobile-nav">
-    <a href="index.html"><span>⌂</span>الرئيسية</a>
-    <a href="#"><span>⌕</span>استكشاف</a>
-    <a href="#"><span>▶</span>مقاطع</a>
-    <a href="#"><span>✉</span>الرسائل</a>
-    <a href="#"><span>◉</span>حسابي</a>
-  </nav>
+        <div class="suggested-card"
+             onclick="location.href='video.html'">
 
-  <script>
-    const likeBtn = document.getElementById('likeBtn');
-    let liked = false;
-    likeBtn.addEventListener('click', () => {
-      liked = !liked;
-      likeBtn.innerHTML = liked ? '♥ <span>تم الإعجاب</span>' : '♡ <span>إعجاب</span>';
-      likeBtn.style.color = liked ? '#6c5ce7' : '';
-    });
+            <div class="suggested-thumbnail">▶</div>
 
-    const followBtn = document.getElementById('followBtn');
-    let following = false;
-    followBtn.addEventListener('click', () => {
-      following = !following;
-      followBtn.textContent = following ? 'متابَع' : 'متابعة';
-      followBtn.style.background = following ? '#e9e6ff' : '#6c5ce7';
-      followBtn.style.color = following ? '#6c5ce7' : '#fff';
-    });
+            <div class="suggested-info">
+                <h4>فيديو مقترح الثالث</h4>
+                <p>اسم القناة • 0 مشاهدة</p>
+            </div>
 
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      try {
-        if (navigator.share) await navigator.share({ title: document.title, url: location.href });
-        else if (navigator.clipboard) {
-          await navigator.clipboard.writeText(location.href);
-          alert('تم نسخ رابط الصفحة');
-        } else alert('انسخ رابط الصفحة من شريط المتصفح');
-      } catch (error) {}
-    });
+        </div>
 
-    document.getElementById('saveBtn').addEventListener('click', (event) => {
-      const button = event.currentTarget;
-      button.textContent = button.textContent.includes('تم الحفظ') ? '▱ حفظ' : '✓ تم الحفظ';
-    });
+    </section>
 
-    document.getElementById('commentForm').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const input = document.getElementById('commentInput');
-      const value = input.value.trim();
-      if (!value) return;
-      const item = document.createElement('div');
-      item.className = 'comment';
-      const avatar = document.createElement('div');
-      avatar.className = 'avatar';
-      avatar.textContent = 'أ';
-      const content = document.createElement('div');
-      const name = document.createElement('div');
-      name.className = 'comment-name';
-      name.textContent = 'أنت';
-      const text = document.createElement('p');
-      text.className = 'comment-text';
-      text.textContent = value;
-      content.append(name, text);
-      item.append(avatar, content);
-      document.getElementById('commentList').prepend(item);
-      const count = document.getElementById('commentCount');
-      count.textContent = '(' + (Number(count.textContent.replace(/[()]/g, '')) + 1) + ')';
-      input.value = '';
-    });
+</div>
 
-    document.getElementById('searchBtn').addEventListener('click', () => {
-      const query = document.getElementById('searchInput').value.trim();
-      if (query) alert('سيتم تفعيل البحث وربطه بالنتائج في مرحلة البرمجة الخلفية.');
-    });
-    document.getElementById('searchInput').addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') document.getElementById('searchBtn').click();
-    });
-  </script>
+</main>
+
+<nav class="mobile-nav">
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#">🔍 استكشاف</a>
+    <a href="#">🎬 القصيرة</a>
+    <a href="messages.html">💬 الرسائل</a>
+    <a href="profile.html">👤 حسابي</a>
+</nav>
+
+<script>
+function likeVideo(button) {
+    const count = button.querySelector("span");
+    count.textContent = Number(count.textContent) + 1;
+}
+
+function addComment() {
+    const input = document.getElementById("commentInput");
+    const commentsList = document.getElementById("commentsList");
+
+    const text = input.value.trim();
+
+    if (text === "") {
+        return;
+    }
+
+    const comment = document.createElement("div");
+    comment.className = "comment";
+    comment.textContent = text;
+
+    commentsList.prepend(comment);
+
+    input.value = "";
+}
+</script>
+
 </body>
 </html>
