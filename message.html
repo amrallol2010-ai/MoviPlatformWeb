@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVi | الرسائل</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236c5ce7'/%3E%3Cpath d='M38 25 L73 50 L38 75Z' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Tahoma,sans-serif;background:#f7f7f9;color:#202127}
+button,input{font:inherit}button{cursor:pointer}
+.topbar{height:70px;background:#fff;border-bottom:1px solid #ececf0;display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:20}
+.brand{color:#6c5ce7;font-size:29px;font-weight:800;letter-spacing:-1.5px;text-decoration:none}
+.header-search{position:absolute;left:50%;transform:translateX(-50%);width:min(450px,48vw);height:43px;display:flex;align-items:center;background:#f1f1f5;border-radius:25px;overflow:hidden}
+.header-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;padding:0 18px}
+.header-search button{width:48px;height:100%;border:0;background:transparent;display:grid;place-items:center}
+.header-search svg{width:21px;height:21px;fill:none;stroke:#333;stroke-width:2}
+.header-actions{display:flex;gap:12px}
+.icon-btn{width:40px;height:40px;border:0;border-radius:50%;background:#f4f4f7;font-size:19px}
+.layout{display:flex}
+.sidebar{width:220px;flex-shrink:0;background:#fff;min-height:calc(100vh - 70px);padding:22px 14px;border-left:1px solid #ececf0;position:sticky;top:70px;height:calc(100vh - 70px)}
+.side-link{display:flex;align-items:center;gap:13px;padding:13px 14px;margin-bottom:5px;color:#555762;text-decoration:none;border-radius:10px;font-size:15px}
+.side-link:hover,.side-link.active{background:#f0edff;color:#6c5ce7}
+.side-icon{width:22px;text-align:center;font-size:19px}
+main{flex:1;min-width:0;padding:22px;height:calc(100vh - 70px)}
+.messages-shell{height:100%;max-width:1450px;margin:auto;background:#fff;border:1px solid #e9e9ef;border-radius:15px;display:grid;grid-template-columns:330px minmax(0,1fr);overflow:hidden}
+.chat-list{border-left:1px solid #ececf0;display:flex;flex-direction:column;min-width:0}
+.list-header{padding:21px 18px 15px}
+.list-header h1{font-size:23px;margin-bottom:17px}
+.contact-search{width:100%;height:40px;border:0;outline:0;background:#f3f3f6;border-radius:9px;padding:0 12px}
+.contacts{overflow-y:auto;flex:1}
+.contact{width:100%;display:flex;align-items:center;gap:11px;padding:14px 15px;border:0;background:#fff;text-align:right;border-bottom:1px solid #f1f1f4}
+.contact:hover,.contact.active{background:#f4f1ff}
+.avatar{width:47px;height:47px;border-radius:50%;flex-shrink:0;background:#ded9ff;color:#5949cb;display:grid;place-items:center;font-weight:bold;font-size:18px;position:relative}
+.online:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#26bd75;border:2px solid #fff;bottom:0;left:0}
+.contact-info{flex:1;min-width:0}
+.contact-name{font-weight:bold;font-size:14px;margin-bottom:6px}
+.last-message{font-size:12px;color:#858590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.message-time{font-size:10px;color:#999}
+.unread{background:#6c5ce7;color:#fff;border-radius:50%;min-width:18px;height:18px;display:grid;place-items:center;font-size:10px}
+.chat-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chat-header{height:76px;border-bottom:1px solid #ececf0;display:flex;align-items:center;padding:0 22px;gap:12px;flex-shrink:0}
+.chat-header .avatar{width:43px;height:43px}
+.chat-user-name{font-weight:bold;font-size:15px}
+.chat-status{font-size:12px;color:#26a76d;margin-top:5px}
+.chat-header-actions{margin-right:auto;display:flex;gap:8px}
+.chat-header-actions button{border:0;background:#f4f4f7;width:36px;height:36px;border-radius:50%;font-size:17px}
+.messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:13px;background:#fcfcfd}
+.date-divider{text-align:center;color:#999;font-size:11px;margin:4px 0 8px}
+.bubble-row{display:flex;flex-direction:column;max-width:75%;align-items:flex-start}
+.bubble-row.mine{align-self:flex-start;align-items:flex-start}
+.bubble-row.theirs{align-self:flex-end;align-items:flex-end}
+.bubble{padding:11px 15px;border-radius:15px 15px 4px 15px;background:#eeeef3;color:#333;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.mine .bubble{background:#6c5ce7;color:#fff;border-radius:15px 15px 15px 4px}
+.bubble-time{font-size:10px;color:#999;margin:5px 4px 0}
+.message-form{display:flex;align-items:center;gap:10px;padding:15px 18px;border-top:1px solid #ececf0;flex-shrink:0}
+.message-form input{flex:1;min-width:0;height:44px;border:0;outline:0;background:#f3f3f6;border-radius:24px;padding:0 17px}
+.attach-btn,.send-btn{border:0;width:42px;height:42px;border-radius:50%;font-size:19px}
+.attach-btn{background:#f1f0f7;color:#555}
+.send-btn{background:#6c5ce7;color:#fff}
+.no-chat{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#888;padding:20px}
+.no-chat .big-icon{font-size:58px;color:#b9b0f5;margin-bottom:14px}
+.no-chat h2{font-size:20px;color:#444;margin-bottom:8px}
+.no-chat p{font-size:13px;line-height:1.7}
+.mobile-nav{display:none}
+@media(max-width:950px){.sidebar{width:190px}.messages-shell{grid-template-columns:290px minmax(0,1fr)}}
+@media(max-width:760px){
+.topbar{height:62px;padding:0 14px}.brand{font-size:25px}.header-search{position:static;transform:none;width:min(55vw,330px);height:39px;margin-right:auto;margin-left:10px}.header-search input{padding:0 10px;font-size:13px}.header-actions,.sidebar{display:none}
+main{height:calc(100dvh - 124px);padding:0}.messages-shell{height:100%;border:0;border-radius:0;display:block;position:relative}
+.chat-list{height:100%;border:0}.list-header{padding:18px 15px 12px}.list-header h1{font-size:22px}.contact{padding:14px 15px}
+.chat-area{display:none;position:absolute;inset:0;background:#fff}.chat-area.mobile-open{display:flex}
+.chat-header{height:68px;padding:0 12px}.messages{padding:18px 13px}.message-form{padding:11px 10px}
+.back-btn{display:block!important}
+.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:30;height:62px;background:#fff;border-top:1px solid #e8e8ed;justify-content:space-around;align-items:center}
+.mobile-nav a{color:#686873;text-decoration:none;font-size:11px;text-align:center}.mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
+}
+.back-btn{display:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html">movi.</a>
+<div class="header-search"><input id="globalSearch" type="search" placeholder="ابحث عن فيديوهات أو مستخدمين..."><button aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div>
+<div class="header-actions"><button class="icon-btn" aria-label="رفع فيديو">＋</button><button class="icon-btn" aria-label="الرسائل">✉</button><button class="icon-btn" aria-label="الحساب">👤</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<a class="side-link" href="index.html"><span class="side-icon">⌂</span>الرئيسية</a>
+<a class="side-link" href="#"><span class="side-icon">⌕</span>استكشاف</a>
+<a class="side-link" href="#"><span class="side-icon">▣</span>الاشتراكات</a>
+<a class="side-link" href="#"><span class="side-icon">▶</span>الفيديوهات القصيرة</a>
+<a class="side-link active" href="#"><span class="side-icon">✉</span>الرسائل</a>
+<a class="side-link" href="#"><span class="side-icon">◉</span>حسابي</a>
+</aside>
+<main>
+<div class="messages-shell">
+<aside class="chat-list">
+<div class="list-header"><h1>الرسائل</h1><input class="contact-search" id="contactSearch" type="search" placeholder="ابحث في المحادثات..."></div>
+<div class="contacts" id="contacts">
+<button class="contact active" data-name="أحمد محمد" data-initial="أ" data-status="متصل الآن">
+<div class="avatar online">أ</div><div class="contact-info"><div class="contact-name">أحمد محمد</div><div class="last-message">تمام، هبعتلك الفيديو دلوقتي</div></div><div class="contact-side"><span class="message-time">10:42 ص</span><span class="unread">2</span></div>
+</button>
+<button class="contact" data-name="سارة علي" data-initial="س" data-status="نشط منذ ساعة">
+<div class="avatar">س</div><div class="contact-info"><div class="contact-name">سارة علي</div><div class="last-message">شكراً جداً ❤️</div></div><div class="contact-side"><span class="message-time">أمس</span></div>
+</button>
+<button class="contact" data-name="محمود حسن" data-initial="م" data-status="غير متصل">
+<div class="avatar">م</div><div class="contact-info"><div class="contact-name">محمود حسن</div><div class="last-message">شوفت الفيديو الجديد؟</div></div><div class="contact-side"><span class="message-time">الأحد</span></div>
+</button>
+<button class="contact" data-name="نور أحمد" data-initial="ن" data-status="نشط منذ 20 دقيقة">
+<div class="avatar online">ن</div><div class="contact-info"><div class="contact-name">نور أحمد</div><div class="last-message">بالتوفيق يا صديقي</div></div><div class="contact-side"><span class="message-time">السبت</span></div>
+</button>
+<button class="contact" data-name="يوسف خالد" data-initial="ي" data-status="غير متصل">
+<div class="avatar">ي</div><div class="contact-info"><div class="contact-name">يوسف خالد</div><div class="last-message">اتفقنا 👍</div></div><div class="contact-side"><span class="message-time">الخميس</span></div>
+</button>
+</div>
+</aside>
+<section class="chat-area" id="chatArea">
+<header class="chat-header">
+<button class="chat-header-actions back-btn" id="backBtn" aria-label="رجوع">→</button>
+<div class="avatar online" id="chatAvatar">أ</div>
+<div><div class="chat-user-name" id="chatName">أحمد محمد</div><div class="chat-status" id="chatStatus">متصل الآن</div></div>
+<div class="chat-header-actions"><button aria-label="معلومات">ⓘ</button><button aria-label="خيارات">⋯</button></div>
+</header>
+<div class="messages" id="messageList">
+<div class="date-divider">اليوم</div>
+<div class="bubble-row theirs"><div class="bubble">إزيك؟ عامل إيه؟</div><span class="bubble-time">10:35 ص</span></div>
+<div class="bubble-row mine"><div class="bubble">الحمد لله، تمام. وإنت؟</div><span class="bubble-time">10:38 ص</span></div>
+<div class="bubble-row theirs"><div class="bubble">تمام، هبعتلك الفيديو دلوقتي</div><span class="bubble-time">10:42 ص</span></div>
+</div>
+<form class="message-form" id="messageForm">
+<button class="attach-btn" type="button" id="attachBtn" aria-label="إرفاق ملف">＋</button>
+<input id="messageInput" type="text" placeholder="اكتب رسالتك..." maxlength="1000" autocomplete="off">
+<button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+</form>
+</section>
+<div class="no-chat" id="noChat" style="display:none"><div class="big-icon">✉</div><h2>رسائلك على MOVi</h2><p>اختار محادثة من القائمة عشان تبدأ تتكلم.</p></div>
+</div>
+</main>
+</div>
+<nav class="mobile-nav">
+<a href="index.html"><span>⌂</span>الرئيسية</a><a href="#"><span>⌕</span>استكشاف</a><a href="#"><span>▶</span>مقاطع</a><a href="#"><span>✉</span>الرسائل</a><a href="#"><span>◉</span>حسابي</a>
+</nav>
+<script>
+const contacts=[...document.querySelectorAll('.contact')];
+const chatArea=document.getElementById('chatArea');
+const messageList=document.getElementById('messageList');
+const chatName=document.getElementById('chatName');
+const chatAvatar=document.getElementById('chatAvatar');
+const chatStatus=document.getElementById('chatStatus');
+function openChat(contact){
+ contacts.forEach(c=>c.classList.remove('active'));
+ contact.classList.add('active');
+ chatName.textContent=contact.dataset.name;
+ chatAvatar.textContent=contact.dataset.initial;
+ chatStatus.textContent=contact.dataset.status;
+ chatArea.classList.add('mobile-open');
+ messageList.innerHTML='<div class="date-divider">اليوم</div><div class="bubble-row theirs"><div class="bubble">أهلًا! إزيك؟</div><span class="bubble-time">الآن</span></div>';
+}
+contacts.forEach(contact=>contact.addEventListener('click',()=>openChat(contact)));
+document.getElementById('backBtn').addEventListener('click',()=>chatArea.classList.remove('mobile-open'));
+document.getElementById('messageForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const input=document.getElementById('messageInput');
+ const value=input.value.trim();
+ if(!value)return;
+ const row=document.createElement('div');row.className='bubble-row mine';
+ const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=value;
+ const time=document.createElement('span');time.className='bubble-time';
+ time.textContent=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+ row.append(bubble,time);messageList.appendChild(row);messageList.scrollTop=messageList.scrollHeight;input.value='';input.focus();
+});
+document.getElementById('contactSearch').addEventListener('input',event=>{
+ const query=event.target.value.trim().toLowerCase();
+ contacts.forEach(contact=>contact.style.display=contact.dataset.name.toLowerCase().includes(query)?'flex':'none');
+});
+document.getElementById('attachBtn').addEventListener('click',()=>alert('إرفاق الصور والملفات سيتم تفعيله لاحقًا.'));
+</script>
+</body>
+</html>
